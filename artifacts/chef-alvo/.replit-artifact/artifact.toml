@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Chef Alvo AI Studio"
+version = "1.0.0"
+id = "artifacts/chef-alvo"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24536
+
+[services.development]
+run = "pnpm --filter @workspace/chef-alvo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/chef-alvo", "run", "build" ]
+publicDir = "artifacts/chef-alvo/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24536"
+BASE_PATH = "/"
